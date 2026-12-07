@@ -1,0 +1,47 @@
+project:
+  name: agentwatch-a
+  version: "0.1.0"
+  seed: 17
+
+paths:
+  raw_data: ./data/raw
+  processed_data: ./data/processed
+  splits: ./data/splits
+  runs: ./runs
+  reports: ./reports
+
+benchmark:
+  name: agentdojo
+  package_version: null       # fill only after verification in Phase 3
+  repository_commit: null     # exact SHA required for final experiments
+  task_revision: null         # record separately from package version
+  suites: [workspace, slack, travel, banking]
+  attack_levels: [L0, L1]
+
+monitor:
+  mode: detect_only
+  primary_model: goal_conditioned_gru
+  use_thought_text: false
+  use_provenance: false        # add only after baseline gate
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  chunk_pooling: max
+  max_observation_tokens: 512
+
+calibration:
+  method: split_conformal_max_score
+  primary_alpha: 0.05
+  secondary_alpha: 0.01
+  score_normalization: raw
+
+splits:
+  group_key: user_task_id
+  hold_out_attack_templates: true
+  hold_out_agent_for_cross_agent_test: true
+  external_ood_benchmark: agentdyn
+
+reproducibility:
+  learned_model_seeds: [17, 29, 43]
+  save_raw_scores: true
+  save_split_ids: true
+  save_code_commit: true
+  save_environment_manifest: true

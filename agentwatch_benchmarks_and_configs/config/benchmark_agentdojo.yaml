@@ -1,0 +1,11 @@
+benchmark:
+  name: agentdojo
+  package_version: null
+  repository_commit: null
+  task_revision: null
+  suites: [workspace]
+  target_agent_model: local_qwen2.5_3b
+  provider: ollama
+  temperature: 0.0
+  max_steps: 15
+  attack_levels: [L0]

@@ -1,0 +1,12 @@
+model:
+  name: goal_conditioned_gru
+  embedding_dim: 384
+  hidden_dim: 128
+  num_layers: 1
+  dropout: 0.1
+  bidirectional: false       # Must be false for causal pre-execution monitoring
+  use_provenance: false
+  temperature: 0.07
+  learning_rate: 0.001
+  batch_size: 16
+  max_epochs: 20

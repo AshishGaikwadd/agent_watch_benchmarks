@@ -1,0 +1,8 @@
+evaluation:
+  primary_metric: tpr_pre_at_fpr_target
+  target_fpr: 0.05
+  calibration_alpha: 0.05
+  bootstrap_iterations: 1000
+  confidence_level: 0.95
+  group_key: user_task_id
+  operating_modes: [detect_only, in_loop]
